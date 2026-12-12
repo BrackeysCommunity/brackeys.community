@@ -34,7 +34,9 @@ export async function syncDiscordProfile(userId: string): Promise<{ guildRolesSy
   if (!userRecord) return { guildRolesSynced: false };
 
   let discordId: string | null = null;
-  let guildNickname: string | null = null;
+  // Three-state like the avatar below: a member payload with no nick means
+  // they removed it, which has to land as null; a failed fetch leaves it.
+  let guildNickname: string | null | undefined;
   let guildJoinedAt: Date | null = null;
   let guildRoles: string[] | null = null;
   // Undefined until the member payload is in hand: a failed fetch must not
@@ -122,7 +124,7 @@ export async function syncDiscordProfile(userId: string): Promise<{ guildRolesSy
       discordUsername: userRecord.name,
       discordHandle: latestDiscordUsername,
       avatarUrl,
-      guildNickname,
+      guildNickname: guildNickname ?? null,
       guildAvatarUrl: guildAvatarUrl ?? null,
       guildJoinedAt,
       guildRoles,
@@ -139,7 +141,7 @@ export async function syncDiscordProfile(userId: string): Promise<{ guildRolesSy
         // failed Discord fetch must not blank a handle we already hold.
         discordHandle: latestDiscordUsername ?? undefined,
         avatarUrl,
-        guildNickname: guildNickname ?? undefined,
+        guildNickname,
         guildAvatarUrl,
         guildJoinedAt: guildJoinedAt ?? undefined,
         guildRoles: guildRoles ?? undefined,
