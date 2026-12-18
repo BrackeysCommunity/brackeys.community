@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { invalidateNotifications } from "@/lib/notification-queries";
 import { playNotification } from "@/lib/sound";
 import { orpc } from "@/orpc/client";
@@ -19,7 +19,7 @@ import { orpc } from "@/orpc/client";
  */
 export function useNotificationStream() {
   const queryClient = useQueryClient();
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   const userId = session?.user?.id;
 
   useEffect(() => {

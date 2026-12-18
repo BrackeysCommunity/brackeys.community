@@ -2,7 +2,6 @@ import { Add01Icon, Cancel01Icon, FloppyDiskIcon } from "@hugeicons/core-free-ic
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { useEffect, useState } from "react";
 
 import {
@@ -31,8 +30,8 @@ import { MicroLabel, Text } from "@/components/ui/typography";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
 import type { ForumPostKind } from "@/db/schema";
-import { activeUserStore } from "@/lib/active-user-store";
-import { authStore } from "@/lib/auth-store";
+import { useActiveUser } from "@/lib/active-user-store";
+import { useAuthState } from "@/lib/auth-store";
 import type { UploadedImage } from "@/lib/collab-store";
 import { errorMessage } from "@/lib/error-message";
 import {
@@ -241,8 +240,8 @@ export function ForumComposerForm({ editing, defaultCategory, onDone, onCancel }
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { guard, onServerRefusal } = useGuildGate();
-  const { session } = useStore(authStore);
-  const isStaff = useStore(activeUserStore, (s) => s.profile?.isStaff ?? false);
+  const { session } = useAuthState();
+  const isStaff = useActiveUser((s) => s.profile?.isStaff ?? false);
 
   // A new post picks up whatever this browser was last writing. Safe to
   // read in the initializer: the form only mounts after a click, never in
@@ -587,8 +586,8 @@ export function ForumComposeLauncher({ defaultCategory }: { defaultCategory?: st
   const isMobile = useIsMobile();
   const { guard } = useGuildGate();
   const [open, setOpen] = useState(false);
-  const self = useStore(activeUserStore, (s) => s.profile);
-  const { session } = useStore(authStore);
+  const self = useActiveUser((s) => s.profile);
+  const { session } = useAuthState();
 
   const start = () => guard("compose", () => setOpen(true));
 
@@ -702,7 +701,7 @@ function DevlogFields({
 }) {
   const queryClient = useQueryClient();
   const { guard, onServerRefusal } = useGuildGate();
-  const viewerId = useStore(authStore, (s) => s.session?.user?.id ?? null);
+  const viewerId = useAuthState((s) => s.session?.user?.id ?? null);
   const owner = teamId ? { teamId } : viewerId ? { userId: viewerId } : null;
   const { data: seriesList } = useQuery({
     ...orpc.listForumSeries.queryOptions({ input: owner ?? { userId: "" } }),

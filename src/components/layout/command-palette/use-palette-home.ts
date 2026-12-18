@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 import { useMemo, useState } from "react";
 
 import { SHOWCASE_MAX_LENGTH_DAYS } from "@/components/home/showcase-jams";
 import { jamPhase } from "@/components/jams/JamCalendarPage/helpers";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { forumPostTitle } from "@/lib/forum-posts";
 import { jamLengthDays } from "@/lib/jam-countdown";
 import { readRecentlyOpened, readRecentSearches } from "@/lib/palette-recents";
@@ -83,7 +82,7 @@ export interface PaletteHome {
  * cache.
  */
 export function usePaletteHome(enabled: boolean, forumOn: boolean): PaletteHome {
-  const signedIn = useStore(authStore, (s) => Boolean(s.session?.user));
+  const signedIn = useAuthState((s) => Boolean(s.session?.user));
   const live = useQuery({
     ...orpc.listJams.queryOptions({
       input: { filter: "live", sortBy: "popularity", limit: LIVE_FETCH },

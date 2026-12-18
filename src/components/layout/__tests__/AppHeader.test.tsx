@@ -101,6 +101,7 @@ vi.mock("@/lib/auth-client", () => ({
 
 vi.mock("@/lib/auth-store", () => ({
   setAuthSession: vi.fn(),
+  useAuthState: () => ({ session: sessionData, isPending: false }),
 }));
 
 vi.mock("@/lib/active-user-store", async (importOriginal) => {

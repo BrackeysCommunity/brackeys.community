@@ -1,10 +1,9 @@
 import { CheckmarkCircle02Icon, EyeIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 
 import { Button } from "@/components/ui/button";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { toastMutationError } from "@/lib/mutation-errors";
 import { cn } from "@/lib/utils";
 import { client, orpc } from "@/orpc/client";
@@ -41,7 +40,7 @@ export function JamWatchToggle({
   phase: JamPhase;
   className?: string;
 }) {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const signedIn = session?.user != null;
   const queryClient = useQueryClient();
 

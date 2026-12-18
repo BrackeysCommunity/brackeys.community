@@ -1,10 +1,8 @@
-import { useStore } from "@tanstack/react-store";
-
 import { ThemePreview } from "@/components/settings/ThemePreview";
 import { Badge } from "@/components/ui/badge";
 import { InlineCode, MicroLabel } from "@/components/ui/typography";
 import { MarkedText } from "@/components/ui/typography/marked-text";
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import { buildCopyText, macroMarkdown } from "@/lib/command-copy";
 
 import type { PaletteDetail } from "./use-palette-commands";
@@ -29,7 +27,7 @@ function Example({ text, alt }: { text: string; alt?: string }) {
 }
 
 function BotExample({ detail }: { detail: Extract<PaletteDetail, { type: "bot" }> }) {
-  const username = useStore(activeUserStore, (s) => s.profile?.discordUsername ?? undefined);
+  const username = useActiveUser((s) => s.profile?.discordUsername ?? undefined);
   return <Example text={buildCopyText(detail.command, username)} />;
 }
 

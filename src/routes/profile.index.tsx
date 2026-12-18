@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 import { ProfileBuilderPage } from "@/components/profile/ProfileBuilderPage";
 import { ProfilePageSkeleton } from "@/components/profile/ProfilePage/ProfilePageSkeleton";
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { useMyProfileParams } from "@/lib/hooks/use-my-profile-params";
 import { buildMeta } from "@/lib/site-meta";
 
@@ -18,12 +18,10 @@ export const Route = createFileRoute("/profile/")({
  * Bottom-nav `ME` destination. Signed-in viewers are forwarded to
  * their own `/profile/$userId` (which renders the redesigned
  * `ProfilePage` against real data via `getProfile`); unauthed
- * viewers see the legacy sign-in CTA. Reads `authClient.useSession`
- * directly because the desktop-only `authStore` doesn't hydrate on
- * mobile.
+ * viewers see the legacy sign-in CTA.
  */
 function ProfileIndex() {
-  const { data: session, isPending } = authClient.useSession();
+  const { session, isPending } = useAuthState();
   const navigate = useNavigate();
   // Stub-first: the raw id both routes and 301s onto the stub, but hopping
   // straight to the claimed handle skips that second load entirely.

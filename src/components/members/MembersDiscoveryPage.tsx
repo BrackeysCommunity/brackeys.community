@@ -2,7 +2,6 @@ import { Login01Icon, UserSearch01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -15,7 +14,7 @@ import { Heading, MicroLabel, Text } from "@/components/ui/typography";
 import { VirtualGrid } from "@/components/ui/virtual-grid";
 import { Well } from "@/components/ui/well";
 import { signInWithDiscord } from "@/lib/auth-client";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { useInfiniteScrollSentinel } from "@/lib/hooks/use-infinite-scroll-sentinel";
 import { useMediaQuery } from "@/lib/hooks/use-media-query";
 import { useIsMobile } from "@/lib/hooks/use-mobile";
@@ -57,7 +56,7 @@ const WIDE_QUERY = "(min-width: 1024px)";
  * and it does so without lying about how many there are.
  */
 export function MembersDiscoveryPage() {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const myProfileParams = useMyProfileParams(session?.user?.id);
   const navigate = useNavigate();
   const search = (useSearch({ strict: false }) as MembersSearch) ?? {};

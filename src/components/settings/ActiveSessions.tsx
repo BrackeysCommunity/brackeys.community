@@ -10,6 +10,7 @@ import { TimeAgo } from "@/components/ui/time-ago";
 import { Text } from "@/components/ui/typography";
 import { Well } from "@/components/ui/well";
 import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { formatDate } from "@/lib/format-date";
 import { toastMutationError } from "@/lib/mutation-errors";
 import { toast } from "@/lib/toast";
@@ -24,7 +25,7 @@ import { describeUserAgent } from "@/lib/user-agent";
 export function ActiveSessions() {
   const queryClient = useQueryClient();
   const queryKey = ["auth", "sessions"];
-  const { data: current } = authClient.useSession();
+  const { session: current } = useAuthState();
 
   const { data, isLoading } = useQuery({
     queryKey,

@@ -5,10 +5,9 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 
 import type { ForumPostKind } from "@/db/schema";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { toastMutationError } from "@/lib/mutation-errors";
 import { client, orpc } from "@/orpc/client";
 import { STALE } from "@/orpc/public-procedures";
@@ -195,7 +194,7 @@ export function useForumReactions(post: {
 
 /** Everything the viewer follows; empty and idle while signed out. */
 export function useForumFollows() {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   return useQuery({
     ...orpc.listMyForumFollows.queryOptions(),
     enabled: Boolean(session?.user),

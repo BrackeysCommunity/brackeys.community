@@ -2,7 +2,6 @@ import { Add01Icon, Login01Icon, UserGroupIcon } from "@hugeicons/core-free-icon
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { motion } from "framer-motion";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
@@ -14,7 +13,7 @@ import { PageStack } from "@/components/ui/page-motion";
 import { Heading, MicroLabel, Text } from "@/components/ui/typography";
 import { Well } from "@/components/ui/well";
 import { signInWithDiscord } from "@/lib/auth-client";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { beginWizardCreate, collabStore, resetWizard, updateWizardDraft } from "@/lib/collab-store";
 import { useIsHydrated } from "@/lib/hooks/use-is-hydrated";
 import { useLaneRelease } from "@/lib/hooks/use-lane-release";
@@ -68,7 +67,7 @@ function useIsWide() {
  * scroller's.
  */
 export function CollabBrowsePage() {
-  const { session, isPending } = useStore(authStore);
+  const { session, isPending } = useAuthState();
   const navigate = useNavigate();
   const search = (useSearch({ strict: false }) as CollabBoardSearch) ?? {};
   const isWide = useIsWide();

@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/typography";
 import { Well } from "@/components/ui/well";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { useMyProfileParams } from "@/lib/hooks/use-my-profile-params";
 
 function readDismissed(key: string): boolean {
@@ -117,7 +116,7 @@ export function CollabFunnelExplainer({
  * survive it (`persistWizardDraft`).
  */
 export function JoinInsteadNote() {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const profileParams = useMyProfileParams(session?.user?.id);
   if (!profileParams) return null;
 

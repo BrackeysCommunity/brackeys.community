@@ -14,7 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Text } from "@/components/ui/typography";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { collabStore, resetWizard, updateWizardDraft } from "@/lib/collab-store";
 import { errorMessage } from "@/lib/error-message";
 import { EVENTS, FLOWS, flowStep } from "@/lib/event-taxonomy";
@@ -97,7 +97,7 @@ export interface CollabCreateModalProps {
  * page. The draft is auto-saved, so dismissing never costs work.
  */
 export function CollabCreateModal({ open, onClose, onCreated }: CollabCreateModalProps) {
-  const { session, isPending } = useStore(authStore);
+  const { session, isPending } = useAuthState();
   useReleaseFocusOnOpen(open);
 
   return (

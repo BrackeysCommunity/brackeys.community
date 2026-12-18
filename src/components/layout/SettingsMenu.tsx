@@ -25,7 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { MicroLabel } from "@/components/ui/typography";
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { useAppSettings } from "@/lib/hooks/use-app-settings";
 import { useAppTheme } from "@/lib/hooks/use-app-theme";
 
@@ -39,7 +39,7 @@ import { useAppTheme } from "@/lib/hooks/use-app-theme";
 export function SettingsMenu() {
   const { theme } = useAppTheme();
   const { muted, setMuted, reduceMotion, setMotionPref } = useAppSettings();
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   // From anywhere else these rows are a page hop and should transition like
   // one. From inside `/settings` they're the same pane swap the rail does,
   // so they suppress the cross-route fade for the same reason it does.

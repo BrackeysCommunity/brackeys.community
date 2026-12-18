@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 import { openDiscordInvite } from "@/components/ui/discord-invite-link";
 import { ResponsiveModal } from "@/components/ui/responsive-modal";
 import { Text } from "@/components/ui/typography";
-import { activeUserStore, updateActiveUserProfile } from "@/lib/active-user-store";
+import { updateActiveUserProfile, useActiveUser } from "@/lib/active-user-store";
 import { signInWithDiscord } from "@/lib/auth-client";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { errorMessage } from "@/lib/error-message";
 import { EVENTS } from "@/lib/event-taxonomy";
 import { isNotGuildMemberError } from "@/lib/guild-gate";
@@ -58,9 +58,9 @@ function openGate(blocked: Blocked) {
  * handles as usual.
  */
 export function useGuildGate() {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const signedIn = Boolean(session?.user);
-  const inGuild = useStore(activeUserStore, (s) => s.profile?.inGuild);
+  const inGuild = useActiveUser((s) => s.profile?.inGuild);
 
   const guard = useCallback(
     (action: GuildGateAction, run: () => void) => {

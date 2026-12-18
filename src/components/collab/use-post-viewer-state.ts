@@ -1,8 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 import { useMemo } from "react";
 
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import { type StackOverlap, viewerStackOverlap } from "@/lib/stack-overlap";
 import { orpc } from "@/orpc/client";
 import { STALE } from "@/orpc/public-procedures";
@@ -32,7 +31,7 @@ export function usePostViewerState(
   post: ViewedPost,
   currentUserId?: string | null,
 ) {
-  const isStaff = useStore(activeUserStore, (s) => s.profile?.isStaff ?? false);
+  const isStaff = useActiveUser((s) => s.profile?.isStaff ?? false);
   const isOwner = Boolean(currentUserId) && Boolean(post) && post?.authorId === currentUserId;
   const canTriage = isOwner || isStaff;
 

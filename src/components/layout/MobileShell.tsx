@@ -7,7 +7,8 @@ import { DeployEnvBadge } from "@/components/layout/DeployEnvMarker";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { BrandMark, Wordmark } from "@/components/ui/brand-mark";
 import { Button } from "@/components/ui/button";
-import { authClient, signInWithDiscord } from "@/lib/auth-client";
+import { signInWithDiscord } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { useHeaderShift } from "@/lib/hooks/use-header-shift";
 import { useHeaderSlideTransition, useHideOnScrollDown } from "@/lib/hooks/use-hide-on-scroll-down";
 
@@ -21,7 +22,7 @@ const HEADER_SHIFT = "calc(-3.5rem - env(safe-area-inset-top))";
 export const BOTTOM_NAV_HEIGHT = "calc(6rem + env(safe-area-inset-bottom))";
 
 export function MobileShell({ children }: { children: React.ReactNode }) {
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
 
   // Same auto-hide as the desktop bar. The scroller below starts at the very
   // top of the viewport and holds the bar's height as padding, so what the

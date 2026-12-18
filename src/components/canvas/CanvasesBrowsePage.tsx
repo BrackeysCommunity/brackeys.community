@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TimeAgo } from "@/components/ui/time-ago";
 import { Heading, MicroLabel, Text } from "@/components/ui/typography";
-import { authClient, signInWithDiscord } from "@/lib/auth-client";
+import { signInWithDiscord } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { folderTree, type FolderNode } from "@/lib/canvas/paths";
 import { cn } from "@/lib/utils";
 
@@ -120,7 +121,7 @@ export function CanvasesBrowsePage({
   view: BrowseView;
   onChange: (search: { scope?: string; view?: BrowseView }) => void;
 }) {
-  const { data: session, isPending: sessionPending } = authClient.useSession();
+  const { session, isPending: sessionPending } = useAuthState();
   const signedIn = session?.user != null;
   const scope = scopeFromParam(param);
   const [folder, setFolder] = useState("");

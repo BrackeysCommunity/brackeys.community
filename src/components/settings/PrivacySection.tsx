@@ -9,7 +9,7 @@ import { TimeAgo } from "@/components/ui/time-ago";
 import { Text } from "@/components/ui/typography";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { useAnalyticsPreference } from "@/lib/hooks/use-analytics-preference";
 import { setAnalyticsEnabled } from "@/lib/product-insights";
 import { toast } from "@/lib/toast";
@@ -24,7 +24,7 @@ import { SettingRow, SettingsSection, SignedOutNotice } from "./SettingsUI";
  * governs once you've walked away from it, so they collect here.
  */
 export function PrivacySection() {
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
 
   // Analytics is the one control here that isn't attached to an account, so
   // it sits above the sign-in gate — a logged-out visitor is being measured

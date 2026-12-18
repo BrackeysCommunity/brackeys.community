@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { Heading, MicroLabel, Text } from "@/components/ui/typography";
 import { Well } from "@/components/ui/well";
-import { authClient, signInWithDiscord } from "@/lib/auth-client";
+import { signInWithDiscord } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 
 interface NotFoundPageProps {
   /** What is missing, capitalized — "Jam", "Project". Defaults to "Page". */
@@ -34,7 +35,7 @@ const DESTINATIONS = [
 export function NotFoundPage({ subject = "Page", message }: NotFoundPageProps) {
   const router = useRouter();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const { data: session, isPending } = authClient.useSession();
+  const { session, isPending } = useAuthState();
   const signedOut = !isPending && !session;
 
   return (

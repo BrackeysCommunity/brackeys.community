@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 
 import { NotificationPreferences } from "@/components/notifications/NotificationPreferences";
 import { Button } from "@/components/ui/button";
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 
 import { SettingsSection, SignedOutNotice } from "./SettingsUI";
 
@@ -15,7 +15,7 @@ import { SettingsSection, SignedOutNotice } from "./SettingsUI";
  * change a setting.
  */
 export function NotificationsSection() {
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
 
   return (
     <SettingsSection

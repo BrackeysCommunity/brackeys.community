@@ -1,7 +1,5 @@
-import { useStore } from "@tanstack/react-store";
-
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { useIsMobile } from "@/lib/hooks/use-mobile";
 import { useReleaseFocusOnOpen } from "@/lib/hooks/use-release-focus";
 
@@ -25,7 +23,7 @@ export interface CollabCreateFlyoutProps {
  * dismissing never costs work.
  */
 export function CollabCreateFlyout({ open, onClose, onCreated }: CollabCreateFlyoutProps) {
-  const { session, isPending } = useStore(authStore);
+  const { session, isPending } = useAuthState();
   const isMobile = useIsMobile();
   useReleaseFocusOnOpen(open);
 

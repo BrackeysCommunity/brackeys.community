@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import type { JsonCanvas } from "@/lib/canvas/json-canvas";
 
 import { canvasQueryOptions } from "./canvas-queries";
@@ -22,7 +22,7 @@ const OFF: ReaderLive = { presence: null, snapshot: null };
  */
 export function useReaderLive(canvasId: string, enabled: boolean): ReaderLive {
   const queryClient = useQueryClient();
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   const signedIn = session?.user != null;
   const [live, setLive] = useState<ReaderLive>(OFF);
 

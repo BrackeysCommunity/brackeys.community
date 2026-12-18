@@ -10,7 +10,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { useEffect, useState } from "react";
 
 import { CrewTile } from "@/components/collab/CrewTile";
@@ -27,7 +26,7 @@ import { Censored, Heading, MicroLabel, Text } from "@/components/ui/typography"
 import { MarkedText } from "@/components/ui/typography/marked-text";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { EVENTS } from "@/lib/event-taxonomy";
 import { formatCount } from "@/lib/format-count";
 import { formatDate } from "@/lib/format-date";
@@ -277,7 +276,7 @@ function VisibilityNotice({ post }: { post: ForumPostDetail }) {
 function ActionBar({ post, onEdit }: { post: ForumPostDetail; onEdit: () => void }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const { toggleLike, toggleSave } = useForumReactions(post);
   const { guard, onServerRefusal } = useGuildGate();
   const [reported, setReported] = useState(false);

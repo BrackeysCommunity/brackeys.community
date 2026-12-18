@@ -2,7 +2,6 @@ import { PinIcon, Tick01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { useMemo } from "react";
 
 import { NotFoundPage } from "@/components/layout/NotFoundPage";
@@ -14,7 +13,7 @@ import { TimeAgo } from "@/components/ui/time-ago";
 import { Censored, Heading, MicroLabel, Text } from "@/components/ui/typography";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import { FORUM_KIND_LABEL, forumPostLinkParams, forumPostTitle } from "@/lib/forum-posts";
 import { useInfiniteScrollSentinel } from "@/lib/hooks/use-infinite-scroll-sentinel";
 import { useMemberIdentity } from "@/lib/hooks/use-member-identity";
@@ -292,7 +291,7 @@ export function ForumCategoryPage({
 }) {
   const { data: categories, isLoading } = useQuery(forumCategoriesQueryOptions());
   const category = categories?.find((c) => c.slug === categorySlug);
-  const isStaff = useStore(activeUserStore, (s) => s.profile?.isStaff ?? false);
+  const isStaff = useActiveUser((s) => s.profile?.isStaff ?? false);
 
   if (!isLoading && categories && !category) {
     return <NotFoundPage subject="Category" message="There's no forum category by that name." />;

@@ -7,7 +7,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -35,7 +34,7 @@ import { Censored, EmojiText } from "@/components/ui/typography";
 import { MarkedText } from "@/components/ui/typography/marked-text";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { isHostOrSubdomainOf } from "@/lib/external-url";
 import { useFlag } from "@/lib/hooks/use-flag";
 import { useMemberIdentity } from "@/lib/hooks/use-member-identity";
@@ -146,7 +145,7 @@ const MAX_STACK_CHIPS = 12;
  */
 export function TeamPage({ team, onInvalidate }: { team: RpcTeam; onInvalidate: () => void }) {
   const identity = useMemberIdentity();
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const [manageOpen, setManageOpen] = useState(false);
   const [moderateOpen, setModerateOpen] = useState(false);
 

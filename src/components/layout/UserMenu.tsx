@@ -9,7 +9,6 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 
 import { useCanvasesOn } from "@/components/canvas/use-canvases-on";
 import { Button } from "@/components/ui/button";
@@ -24,7 +23,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserAvatar } from "@/components/ui/user-avatar";
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import { authClient } from "@/lib/auth-client";
 import { EVENTS } from "@/lib/event-taxonomy";
 import { useAvailabilityToggle } from "@/lib/hooks/use-availability-toggle";
@@ -46,7 +45,7 @@ interface UserMenuProps {
 
 export function UserMenu({ user, compact = false }: UserMenuProps) {
   const navigate = useNavigate();
-  const activeProfile = useStore(activeUserStore, (s) => s.profile);
+  const activeProfile = useActiveUser((s) => s.profile);
   const profileParams = profileLinkParams({ id: user.id, urlStub: activeProfile?.urlStub });
   const availability = useAvailabilityToggle();
   const canvasesOn = useCanvasesOn();

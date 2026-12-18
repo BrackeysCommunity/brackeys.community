@@ -7,7 +7,7 @@ import { adaptProfile, type RpcProfile } from "@/components/profile/ProfilePage/
 import { ProfilePageSkeleton } from "@/components/profile/ProfilePage/ProfilePageSkeleton";
 import { useProfileOwnerOverlay } from "@/components/profile/use-profile-owner-overlay";
 import { siteUrl } from "@/env";
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { componentEmbed } from "@/lib/discord-embed";
 import { profileLinkPreview } from "@/lib/discord-link-preview";
 import { useMemberViewer } from "@/lib/hooks/use-member-identity";
@@ -154,7 +154,7 @@ export const Route = createFileRoute("/profile/$userId")({
  */
 function ProfileById() {
   const { userId } = Route.useParams();
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   const queryOptions = orpc.getProfile.queryOptions({ input: { userId } });
   // Served from the loader's cache entry; still a `useQuery` so an edit's
   // `invalidateQueries` has a subscriber.

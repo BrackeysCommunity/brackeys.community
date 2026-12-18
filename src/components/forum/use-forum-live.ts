@@ -1,8 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 import { useCallback, useEffect, useState } from "react";
 
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { orpc } from "@/orpc/client";
 
 import type { ForumFeedFilters } from "./forum-queries";
@@ -17,7 +16,7 @@ type LiveEvent = { id: number; kind: string; category: string; authorId: string 
  */
 export function useForumLiveCount(filters: ForumFeedFilters) {
   const queryClient = useQueryClient();
-  const viewerId = useStore(authStore, (s) => s.session?.user?.id ?? null);
+  const viewerId = useAuthState((s) => s.session?.user?.id ?? null);
   const listening = (filters.sort ?? "latest") === "latest" && !filters.tag && !filters.teamId;
   const { kind, category } = filters;
   // Keyed by the feed it counts for, so switching feeds starts from zero

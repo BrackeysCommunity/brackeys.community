@@ -1,8 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 import { useMemo } from "react";
 
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { orpc } from "@/orpc/client";
 import { STALE } from "@/orpc/public-procedures";
 
@@ -22,7 +21,7 @@ export function useJamWatches(): {
   watchedIds: Set<number>;
   intentOf: (jamId: number) => "watching" | "entering" | null;
 } {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const signedIn = session?.user != null;
 
   const { data } = useQuery({

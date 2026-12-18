@@ -1,7 +1,6 @@
 import { Edit02Icon, Link01Icon, UserBlock01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +13,7 @@ import { TransformedImage } from "@/components/ui/transformed-image";
 import { Heading, Text } from "@/components/ui/typography";
 import { Censored } from "@/components/ui/typography";
 import { Well } from "@/components/ui/well";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { useAvailabilityToggle } from "@/lib/hooks/use-availability-toggle";
 import { toastMutationError } from "@/lib/mutation-errors";
 import { nameGlowProps } from "@/lib/name-glow";
@@ -286,7 +285,7 @@ function ActionRow({
   queryKey?: readonly unknown[];
   compact: boolean;
 }) {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const signedIn = session?.user?.id != null;
 
   const onShare = () => {

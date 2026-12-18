@@ -1,13 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 
 import { NotFoundPage } from "@/components/layout/NotFoundPage";
 import { TeamPage, type RpcTeam } from "@/components/teams/TeamPage";
 import { TeamPageSkeleton } from "@/components/teams/TeamPageSkeleton";
 import { useTeamViewerState } from "@/components/teams/use-team-viewer-state";
 import { siteUrl } from "@/env";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { componentEmbed } from "@/lib/discord-embed";
 import { teamLinkPreview } from "@/lib/discord-link-preview";
 import { censorText } from "@/lib/profanity";
@@ -149,7 +148,7 @@ export const Route = createFileRoute("/teams/$teamId")({
 
 function TeamById() {
   const { teamId } = Route.useParams();
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const queryOptions = orpc.getTeam.queryOptions({ input: { teamId } });
   // Seeded by the loader; still a `useQuery` so writes have a subscriber.
   const { data, isLoading } = useQuery({ ...queryOptions, staleTime: STALE.viewer });

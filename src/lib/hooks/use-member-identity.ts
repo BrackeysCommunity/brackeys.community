@@ -1,6 +1,4 @@
-import { useStore } from "@tanstack/react-store";
-
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import {
   memberAvatarUrl,
   memberDisplayName,
@@ -17,7 +15,7 @@ import {
  * page swaps to the guild face once `getMyProfile` says the viewer is in.
  */
 export function useMemberViewer(): MemberViewer {
-  const inGuild = useStore(activeUserStore, (s) => s.profile?.inGuild ?? false);
+  const inGuild = useActiveUser((s) => s.profile?.inGuild ?? false);
   return { inGuild };
 }
 

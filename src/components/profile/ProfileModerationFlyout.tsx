@@ -1,12 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 import { useState } from "react";
 
 import { Field, MarkdownField, ModerationShell } from "@/components/moderation/ModerationShell";
 import { Button } from "@/components/ui/button";
 import { Confirm } from "@/components/ui/confirm";
 import { Input } from "@/components/ui/input";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { errorMessage } from "@/lib/error-message";
 import { reportMutationError } from "@/lib/product-insights";
 import { toast } from "@/lib/toast";
@@ -30,7 +29,7 @@ export function ProfileModerateButton({
   profile: ProfileViewModel;
   queryKey?: readonly unknown[];
 }) {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const [open, setOpen] = useState(false);
 
   const { data: staff } = useQuery({

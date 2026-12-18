@@ -12,7 +12,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link as RouterLink, useNavigate } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { motion } from "framer-motion";
 import { type ReactNode, useState } from "react";
 
@@ -34,7 +33,7 @@ import { MarkedText } from "@/components/ui/typography/marked-text";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
 import { signInWithDiscord } from "@/lib/auth-client";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import {
   collabStore,
   draftFromPost,
@@ -102,7 +101,7 @@ const STATUS_BADGE: Record<
 export function CollabPostPage({ initialPost }: { initialPost: CollabPostDetailData }) {
   const postId = initialPost.id;
   const navigate = useNavigate();
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const currentUserId = session?.user?.id ?? null;
 
   // Loader data seeds the cache so SSR carries the content; mutations

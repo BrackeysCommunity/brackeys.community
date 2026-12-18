@@ -13,7 +13,6 @@ import {
   Shield02Icon,
 } from "@hugeicons/core-free-icons";
 import { useNavigate } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { useMemo } from "react";
 
 import { openWorkspace, startNewCanvas } from "@/components/canvas/workspace-store";
@@ -26,8 +25,9 @@ import {
   type BotCommand,
   type Macro,
 } from "@/data/commands";
-import { activeUserStore } from "@/lib/active-user-store";
-import { authClient, signInWithDiscord } from "@/lib/auth-client";
+import { useActiveUser } from "@/lib/active-user-store";
+import { signInWithDiscord } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { fuzzyFilter } from "@/lib/fuzzy-search";
 import { useAppTheme } from "@/lib/hooks/use-app-theme";
 import type { Theme } from "@/lib/themes";
@@ -78,8 +78,8 @@ export function usePaletteCommands(
 } {
   const navigate = useNavigate();
   const { themeId, setTheme, sections } = useAppTheme();
-  const { data: session } = authClient.useSession();
-  const isStaff = useStore(activeUserStore, (s) => s.profile?.isStaff ?? false);
+  const { session } = useAuthState();
+  const isStaff = useActiveUser((s) => s.profile?.isStaff ?? false);
   const signedIn = session?.user != null;
 
   return useMemo(() => {

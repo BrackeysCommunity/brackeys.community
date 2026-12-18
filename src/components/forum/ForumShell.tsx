@@ -12,7 +12,6 @@ import {
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -22,7 +21,7 @@ import { TimeAgo } from "@/components/ui/time-ago";
 import { MicroLabel, Text } from "@/components/ui/typography";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { formatCount } from "@/lib/format-count";
 import { forumPostLinkParams } from "@/lib/forum-posts";
 import type { NotchOpts } from "@/lib/notch";
@@ -135,7 +134,7 @@ export function ForumSearchBox() {
 
 /** The viewer's unpublished devlogs, each opening on its page to edit or publish. */
 function DraftsGroup() {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const { data } = useQuery({
     ...orpc.listMyForumDrafts.queryOptions(),
     enabled: Boolean(session?.user),
@@ -201,7 +200,7 @@ function ForumRail() {
   const location = useRouterState({ select: (s) => s.location });
   const onFeed = location.pathname === "/forum" || location.pathname === "/forum/";
   const search = location.search as ForumFeedSearch;
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const { data: categories } = useQuery(forumCategoriesQueryOptions());
   const { data: teams } = useQuery({
     ...orpc.listMyTeams.queryOptions({ input: {} }),

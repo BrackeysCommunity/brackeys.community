@@ -16,7 +16,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 
 import { Badge } from "@/components/ui/badge";
 import { BrandMark } from "@/components/ui/brand-mark";
@@ -30,8 +29,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { activeUserStore } from "@/lib/active-user-store";
-import { authClient, signInWithDiscord } from "@/lib/auth-client";
+import { useActiveUser } from "@/lib/active-user-store";
+import { signInWithDiscord } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { useFlag } from "@/lib/hooks/use-flag";
 import { profileLinkParams } from "@/lib/profile-links";
 import { orpc } from "@/orpc/client";
@@ -53,10 +53,10 @@ const SECTIONS = [
  * the workspace panel, which the header would otherwise own.
  */
 export function SiteMenu({ scope, scopeName }: { scope: CanvasScope; scopeName: string }) {
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   const user = session?.user;
   const forumOn = useFlag("forum-enabled");
-  const urlStub = useStore(activeUserStore, (s) => s.profile?.urlStub);
+  const urlStub = useActiveUser((s) => s.profile?.urlStub);
   const unread = useQuery({
     ...orpc.unreadCount.queryOptions({ input: {} }),
     enabled: user != null,

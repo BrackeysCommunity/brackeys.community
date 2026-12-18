@@ -1,6 +1,4 @@
-import { useStore } from "@tanstack/react-store";
-
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import { profileLinkParams } from "@/lib/profile-links";
 
 /**
@@ -11,7 +9,7 @@ import { profileLinkParams } from "@/lib/profile-links";
  * canonical either way.
  */
 export function useMyProfileParams(userId: string | null | undefined): { userId: string } | null {
-  const urlStub = useStore(activeUserStore, (s) => s.profile?.urlStub);
+  const urlStub = useActiveUser((s) => s.profile?.urlStub);
   if (!userId) return null;
   return profileLinkParams({ id: userId, urlStub });
 }

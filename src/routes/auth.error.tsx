@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import * as z from "zod";
 
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { toast } from "@/lib/toast";
 
 /**
@@ -55,7 +55,7 @@ function describeAuthError(code: string | undefined, description: string | undef
 
 function AuthErrorPage() {
   const { error, error_description: description } = Route.useSearch();
-  const { data: session, isPending } = authClient.useSession();
+  const { session, isPending } = useAuthState();
   const navigate = useNavigate();
   const handled = useRef(false);
 

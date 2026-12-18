@@ -1,12 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 import { useMemo } from "react";
 
 import { ForumPostCard } from "@/components/forum/ForumPostCard";
 import { LateSection } from "@/components/ui/page-motion";
 import { Section, SectionAction } from "@/components/ui/section";
 import { Skeleton } from "@/components/ui/skeleton";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { useFlag } from "@/lib/hooks/use-flag";
 import { orpc } from "@/orpc/client";
 import { STALE } from "@/orpc/public-procedures";
@@ -20,7 +19,7 @@ const LIMIT = 3;
  */
 export function RecentForumPosts() {
   const forumOn = useFlag("forum-enabled");
-  const signedIn = useStore(authStore, (s) => Boolean(s.session?.user));
+  const signedIn = useAuthState((s) => Boolean(s.session?.user));
   const following = useQuery({
     ...orpc.listForumPosts.queryOptions({
       input: { sort: "following", kind: "devlog", limit: LIMIT },

@@ -18,7 +18,6 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { Link as RouterLink, useLocation } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { ReasonField, RESTORE_REASON_HINT } from "@/components/admin/AdminUI";
@@ -34,9 +33,9 @@ import { MicroLabel, Text } from "@/components/ui/typography";
 import { EmojiText } from "@/components/ui/typography";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import { signInWithDiscord } from "@/lib/auth-client";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import type { SubjectRef } from "@/lib/comment-subjects";
 import { useMemberViewer } from "@/lib/hooks/use-member-identity";
 import { isMultilineSubmitKey } from "@/lib/keyboard";
@@ -212,7 +211,7 @@ export function CommentThread({
   gate?: CommentGate;
   extras?: CommentRowExtras;
 }) {
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const viewerId = session?.user?.id ?? null;
   const queryClient = useQueryClient();
   const queryKey = commentThreadQueryKey(subject);
@@ -458,8 +457,8 @@ function Composer({
   const [content, setContent] = useState("");
   const queryClient = useQueryClient();
   const queryKey = commentThreadQueryKey(subject);
-  const { session } = useStore(authStore);
-  const self = useStore(activeUserStore, (s) => s.profile);
+  const { session } = useAuthState();
+  const self = useActiveUser((s) => s.profile);
   const viewer = useMemberViewer();
   const gate = useContext(CommentGateContext);
 

@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
 
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { orpc } from "@/orpc/client";
 import { STALE } from "@/orpc/public-procedures";
 
@@ -23,7 +23,7 @@ const STALE_TIME_MS = STALE.viewer;
  */
 export function useAttention() {
   const queryClient = useQueryClient();
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   const signedIn = Boolean(session?.user);
   const dismissed = useDismissedAttention();
 

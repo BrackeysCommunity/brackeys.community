@@ -13,7 +13,8 @@ import { UserMenu } from "@/components/layout/UserMenu";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { BRAND_MASK_STYLE, Wordmark } from "@/components/ui/brand-mark";
 import { Button } from "@/components/ui/button";
-import { authClient, signInWithDiscord } from "@/lib/auth-client";
+import { signInWithDiscord } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { HEADER_MAGNET_STRENGTH, useMagnetic } from "@/lib/hooks/use-cursor";
 import { useFlag } from "@/lib/hooks/use-flag";
 import { useHeaderShift } from "@/lib/hooks/use-header-shift";
@@ -109,7 +110,7 @@ export function AppHeader() {
     if (desktopNav) setMenuOpen(false);
   }, [desktopNav]);
 
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const forumOn = useFlag("forum-enabled");
   const canvasesOn = useCanvasesOn();

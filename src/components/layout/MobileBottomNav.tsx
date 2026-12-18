@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 
 import { useAttention } from "@/components/attention/use-attention";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { useFlag } from "@/lib/hooks/use-flag";
 import { useMyProfileParams } from "@/lib/hooks/use-my-profile-params";
 import { stillImageUrl } from "@/lib/still-image";
@@ -121,7 +121,7 @@ export function MobileBottomNav({ pathnameOverride, inline = false }: MobileBott
   const routerPathname = useRouterState({ select: (s) => s.location.pathname });
   const pathname = pathnameOverride ?? routerPathname;
   const navigate = useNavigate();
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   const avatarUrl = session?.user?.image ?? null;
   // Five slots: with the forum on, FORUM takes MEMBERS' place — the
   // directory stays reachable through search and ME.

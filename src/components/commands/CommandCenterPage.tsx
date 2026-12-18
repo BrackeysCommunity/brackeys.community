@@ -5,7 +5,6 @@ import {
   Robot01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useStore } from "@tanstack/react-store";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
@@ -20,7 +19,7 @@ import { Heading, MicroLabel, Text } from "@/components/ui/typography";
 import { Well } from "@/components/ui/well";
 import { hammerCommands, marcoMacros, pencilCommands, PROTOCOL_COUNT } from "@/data/commands";
 import type { BotId } from "@/data/commands";
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import { buildCopyText, macroMarkdown } from "@/lib/command-copy";
 import { useLaneRelease } from "@/lib/hooks/use-lane-release";
 import { fadeIn, fadeUp } from "@/lib/motion";
@@ -117,7 +116,7 @@ const BOT_BLURB: Record<ActiveBot, string> = {
 export function CommandCenterPage() {
   const [search, setSearch] = useState("");
   const [activeBot, setActiveBot] = useState<ActiveBot>("all");
-  const user = useStore(activeUserStore);
+  const user = useActiveUser();
   const username = user.profile?.discordUsername ?? undefined;
 
   // A callback ref rather than a `useRef`: see the jam board's toolbar.

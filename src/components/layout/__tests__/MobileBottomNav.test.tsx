@@ -26,10 +26,11 @@ vi.mock("@hugeicons/core-free-icons", () => ({
   UserSearch01Icon: "user-search",
 }));
 
-vi.mock("@/lib/auth-client", () => ({
-  authClient: {
-    useSession: () => ({ data: __sessionUserId ? { user: { id: __sessionUserId } } : null }),
-  },
+vi.mock("@/lib/auth-store", () => ({
+  useAuthState: () => ({
+    session: __sessionUserId ? { user: { id: __sessionUserId } } : null,
+    isPending: false,
+  }),
 }));
 
 vi.mock("@tanstack/react-query", () => ({

@@ -9,8 +9,8 @@ import { DEFAULT_THEME_ID, themes } from "@/lib/themes";
 
 // Signed in, so the account-backed sections (notifications, privacy,
 // account) render alongside the local ones instead of being gated out.
-vi.mock("@/lib/auth-client", () => ({
-  authClient: { useSession: () => ({ data: { user: { id: "test-user" } } }) },
+vi.mock("@/lib/auth-store", () => ({
+  useAuthState: () => ({ session: { user: { id: "test-user" } }, isPending: false }),
 }));
 
 vi.mock("@tanstack/react-router", () => ({

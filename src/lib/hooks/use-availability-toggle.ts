@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useStore } from "@tanstack/react-store";
 
-import { activeUserStore, updateActiveUserProfile } from "@/lib/active-user-store";
+import { activeUserStore, updateActiveUserProfile, useActiveUser } from "@/lib/active-user-store";
 import { reportMutationError } from "@/lib/product-insights";
 import { toast } from "@/lib/toast";
 import { client } from "@/orpc/client";
@@ -39,7 +38,7 @@ export function useAvailabilityToggle({
   notify?: boolean;
 } = {}) {
   const qc = useQueryClient();
-  const stored = useStore(activeUserStore, (s) => s.profile?.availableForWork);
+  const stored = useActiveUser((s) => s.profile?.availableForWork);
   const available = stored ?? initial ?? false;
 
   const mutation = useMutation({

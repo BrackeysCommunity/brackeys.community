@@ -2,7 +2,6 @@ import { Delete02Icon, Edit02Icon, PlusSignIcon } from "@hugeicons/core-free-ico
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useRouter } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,7 @@ import { MicroLabel, Text } from "@/components/ui/typography";
 import { Censored } from "@/components/ui/typography";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
-import { authStore } from "@/lib/auth-store";
+import { useAuthState } from "@/lib/auth-store";
 import { useDebouncedValue } from "@/lib/hooks/use-debounced-value";
 import { toastMutationError } from "@/lib/mutation-errors";
 import { profileLinkParams } from "@/lib/profile-links";
@@ -52,7 +51,7 @@ export function ProjectCredits({
   // A team member can be in the editor set without being credited — the
   // claim grants edit rights, not authorship. The add form offers them a
   // one-click way to close that gap.
-  const { session } = useStore(authStore);
+  const { session } = useAuthState();
   const viewer = session?.user ?? null;
   const self =
     viewer != null && !contributors.some((c) => c.profileId === viewer.id)

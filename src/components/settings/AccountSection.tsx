@@ -8,7 +8,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useStore } from "@tanstack/react-store";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,8 +15,9 @@ import { openConfirmModal } from "@/components/ui/confirm";
 import { Text } from "@/components/ui/typography";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { Well } from "@/components/ui/well";
-import { activeUserStore } from "@/lib/active-user-store";
+import { useActiveUser } from "@/lib/active-user-store";
 import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 import { EVENTS } from "@/lib/event-taxonomy";
 import { useMemberIdentity } from "@/lib/hooks/use-member-identity";
 import { toastMutationError } from "@/lib/mutation-errors";
@@ -35,8 +35,8 @@ import { SettingsSection, SignedOutNotice } from "./SettingsUI";
  * the profile — this only points at it.
  */
 export function AccountSection() {
-  const { data: session } = authClient.useSession();
-  const activeProfile = useStore(activeUserStore, (s) => s.profile);
+  const { session } = useAuthState();
+  const activeProfile = useActiveUser((s) => s.profile);
   const identity = useMemberIdentity();
   const navigate = useNavigate();
   const user = session?.user;

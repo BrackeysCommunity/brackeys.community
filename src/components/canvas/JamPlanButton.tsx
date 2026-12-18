@@ -11,7 +11,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { authClient } from "@/lib/auth-client";
+import { useAuthState } from "@/lib/auth-store";
 
 import { canvasScopesQueryOptions, PERSONAL_SCOPE, useOpenJamPlan } from "./canvas-queries";
 import { useCanvasesOn } from "./use-canvases-on";
@@ -22,7 +22,7 @@ import { useCanvasesOn } from "./use-canvases-on";
  */
 export function JamPlanButton({ jamId }: { jamId: number }) {
   const canvasesOn = useCanvasesOn();
-  const { data: session } = authClient.useSession();
+  const { session } = useAuthState();
   const signedIn = canvasesOn && session?.user != null;
   const { data: scopes } = useQuery({ ...canvasScopesQueryOptions(), enabled: signedIn });
   const open = useOpenJamPlan();

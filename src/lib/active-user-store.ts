@@ -1,4 +1,5 @@
 import { Store } from "@tanstack/store";
+import { useSyncExternalStore } from "react";
 
 import { client } from "@/orpc/client";
 
@@ -26,10 +27,21 @@ type ActiveUserState = {
   isPending: boolean;
 };
 
-export const activeUserStore = new Store<ActiveUserState>({
-  profile: null,
-  isPending: false,
-});
+const INITIAL: ActiveUserState = { profile: null, isPending: false };
+
+export const activeUserStore = new Store<ActiveUserState>(INITIAL);
+
+const subscribe = (onChange: () => void) => activeUserStore.subscribe(onChange);
+const getSnapshot = () => activeUserStore.state;
+const getServerSnapshot = () => INITIAL;
+
+/** The viewer's profile for rendering, hydration-safe like `useAuthState`. */
+export function useActiveUser(): ActiveUserState;
+export function useActiveUser<T>(select: (state: ActiveUserState) => T): T;
+export function useActiveUser<T>(select?: (state: ActiveUserState) => T): ActiveUserState | T {
+  const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return select ? select(state) : state;
+}
 
 export async function fetchActiveUserProfile() {
   activeUserStore.setState((s) => ({ ...s, isPending: true }));
